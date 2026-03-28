@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SpeakSmart</title>
+</head><style>
+body{
+background-color:#0f172a;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+button{
+padding:10px;
+margin:10px;
+}
+</style>
+
+<body>
+
+<h1>SpeakSmart</h1>
+<p>Practice your English</p>
+
+<button onclick="startSpeech()">🎤 Speak</button>
+<p id="result"></p>
+
+<h2>Check Sentence</h2>
+<input id="sentence" placeholder="Write here">
+<button onclick="check()">Check</button>
+<p id="feedback"></p>
+
+<script>
+
+const recognition = new webkitSpeechRecognition();
+recognition.lang = "en-US";
+
+function startSpeech(){
+recognition.start();
+}
+
+recognition.onresult = function(event){
+document.getElementById("result").innerText =
+event.results[0][0].transcript;
+};
+
+function check(){
+let s = document.getElementById("sentence").value;
+
+if(s.includes("want talk")){
+document.getElementById("feedback").innerText =
+"Better: I would like to speak.";
+}else{
+document.getElementById("feedback").innerText =
+"Good sentence!";
+}
+
+}
+
+</script>
+
+</body>
+</html><style>
+body{
+background-color:#0f172a;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+button{
+padding:10px;
+margin:10px;
+}
+</style>
